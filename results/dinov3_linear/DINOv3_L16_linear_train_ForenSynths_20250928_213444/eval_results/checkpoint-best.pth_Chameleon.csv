@@ -1,0 +1,4 @@
+./results/dinov3_linear/DINOv3_L16_linear_train_ForenSynths_20250928_213444/checkpoint-best.pth model testing on...
+testset,accuracy,avg precision
+Chameleon,57.85127141430437,50.46143919658359
+mean,57.85127141430437,50.46143919658359

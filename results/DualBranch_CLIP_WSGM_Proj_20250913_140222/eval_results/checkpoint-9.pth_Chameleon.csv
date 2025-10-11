@@ -1,0 +1,4 @@
+./results/DualBranchNet/DualBranch_CLIP_WSGM_Proj_20250913_140222/checkpoint-9.pth model testing on...
+testset,accuracy,avg precision
+Chameleon,54.93855606758833,42.34058090873619
+mean,54.93855606758833,42.34058090873619

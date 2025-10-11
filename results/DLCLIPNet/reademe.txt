@@ -1,0 +1,2 @@
+小波高频加拉普拉斯加WSGM的CLIP
+results/DLCLIPNet/blr5e-4/eval_results/checkpoint-12 是最好的结果

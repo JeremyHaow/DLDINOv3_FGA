@@ -1,0 +1,102 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyTorch 权重（不上传）
+*.pth
+*.pt
+*.ckpt
+
+# Checkpoints and model weights 目录
+checkpoint/
+checkpoints/
+*.bin
+*.safetensors
+
+# Training results and logs
+# results/  # 注释掉这行，允许results文件夹
+logs/
+runs/
+swanlog/
+wandb/
+tensorboard/
+*.log
+
+# 允许 results 目录，但忽略其中的权重文件
+results/**/*.pth
+results/**/*.pt
+results/**/*.ckpt
+
+# Data files (uncomment if you want to ignore datasets)
+# data/
+# datasets/
+# *.csv
+# *.json
+# *.txt (but keep requirements.txt)
+!requirements.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment variables
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Cache
+.cache/
+*.cache
+
+# Compiled files
+*.o
+*.a
+*.lib
+*.dll
+*.exe

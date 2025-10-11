@@ -1,0 +1,4 @@
+./results/DualBranchNet/DLCLIPNet/DLCLIPNet_20250914_094410/checkpoint-15.pth model testing on...
+testset,accuracy,avg precision
+Chameleon,56.09062980030723,44.140074619394795
+mean,56.09062980030723,44.140074619394795

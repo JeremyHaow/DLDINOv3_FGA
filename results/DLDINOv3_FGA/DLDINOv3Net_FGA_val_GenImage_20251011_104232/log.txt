@@ -1,0 +1,1 @@
+{"train_lr": 0.00012494444444444445, "train_loss": 0.6540926957130432, "train_class_acc": 0.5997986111111111, "train_min_lr": 0.00012494444444444445, "train_weight_decay": 0.01000000000000032, "test_loss": 0.5262681121520235, "test_acc1": 0.7585, "epoch": 0, "n_parameters": 2885698}

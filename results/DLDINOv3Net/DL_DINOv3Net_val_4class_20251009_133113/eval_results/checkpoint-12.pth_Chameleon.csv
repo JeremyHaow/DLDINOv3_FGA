@@ -1,0 +1,4 @@
+./results/DLDINOv3Net/DL_DINOv3Net_val_4class_20251009_133113/checkpoint-12.pth model testing on...
+testset,accuracy,avg precision
+Chameleon,58.55035722516709,48.29343343097524
+mean,58.55035722516709,48.29343343097524
