@@ -1,5 +1,5 @@
 #!/bin/bash
-GPU_NUM=2
+GPU_NUM=1
 WORLD_SIZE=1
 RANK=0
 MASTER_ADDR=localhost
@@ -13,8 +13,8 @@ DISTRIBUTED_ARGS="
     --master_port $MASTER_PORT
 "
 
-MODEL="DLDINOv3Net"
-RESUME_PATH="./results/DLDINOv3Net/DL_DINOv3Net_val_4class_20251009_133113"
+MODEL="DLDINOv3_FGA"
+RESUME_PATH="./results/DLDINOv3_FGA/DLDINOv3Net_FGA_1gpu_lr1e-3_wd0.01_we0_val4class_20251014_192611"
 START_CHECKPOINT=${1:-11}
 END_CHECKPOINT=${2:-11}
 
@@ -37,7 +37,7 @@ for checkpoint_num in $(seq $START_CHECKPOINT $END_CHECKPOINT); do
         CHECKPOINT_NAME=$(basename "$CHECKPOINT_FILE" .pth)
 
         torchrun $DISTRIBUTED_ARGS main_finetune.py \
-            --input_size 224 \
+            --input_size 256 \
             --transform_mode 'crop' \
             --model $MODEL \
             --eval_data_path "$eval_dataset" \
@@ -46,8 +46,8 @@ for checkpoint_num in $(seq $START_CHECKPOINT $END_CHECKPOINT); do
             --output_dir "$RESUME_PATH/eval_results" \
             --resume "$RESUME_PATH/$CHECKPOINT_FILE" \
             --use_swanlab \
-            --project_name "DL_DINOv3Net" \
-            --run_name "eval_${CHECKPOINT_NAME}_${DATASET_NAME}_val_4class" \
+            --project_name "DLDINOv3Net_FGA" \
+            --run_name "eval_${CHECKPOINT_NAME}_${DATASET_NAME}_1_GPU_val4class" \
             --eval True
     done
 done

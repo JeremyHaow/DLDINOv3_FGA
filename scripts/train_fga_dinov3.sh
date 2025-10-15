@@ -1,6 +1,6 @@
 #!/bin/bash
 
-GPU_NUM=2
+GPU_NUM=1
 WORLD_SIZE=1
 RANK=0
 MASTER_ADDR=localhost
@@ -18,7 +18,7 @@ train_datasets=(
     "/eaas/default/groups/public_cluster/home/ganzhihua2010/hqs/data/dataset/train_ForenSynths/train"
 )
 eval_datasets=(
-    "/eaas/default/groups/public_cluster/home/ganzhihua2010/hqs/data/dataset/GenImage/test"
+    "/eaas/default/groups/public_cluster/home/ganzhihua2010/hqs/data/dataset/train_ForenSynths/val"
 )
 
 MODEL="DLDINOv3_FGA"
@@ -29,7 +29,7 @@ do
     do
 
         current_time=$(date +"%Y%m%d_%H%M%S")
-        RUN_NAME="DLDINOv3Net_FGA_val_GenImage_${current_time}"
+        RUN_NAME="DLDINOv3Net_FGA_1gpu_lr1e-3_wd0.01_we0_val4class_${current_time}"
         OUTPUT_PATH="results/$MODEL/$RUN_NAME"
         mkdir -p $OUTPUT_PATH
 
@@ -43,8 +43,8 @@ do
             --batch_size 32 \
             --blr 1e-3 \
             --weight_decay 0.01 \
-            --warmup_epochs 1 \
-            --epochs 20 \
+            --warmup_epochs 0 \
+            --epochs 10 \
             --seed 42 \
             --num_workers 32 \
             --output_dir $OUTPUT_PATH \
