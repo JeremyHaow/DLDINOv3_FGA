@@ -1,5 +1,5 @@
 #!/bin/bash
-GPU_NUM=1
+GPU_NUM=4
 WORLD_SIZE=1
 RANK=0
 MASTER_ADDR=localhost
