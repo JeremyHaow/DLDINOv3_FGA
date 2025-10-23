@@ -1,0 +1,71 @@
+消融实验配置记录 - Wed Oct 22 21:38:44 CST 2025
+========================================
+
+========================================
+开始消融实验: full_model
+描述: 完整模型-所有组件启用
+配置: use_dino=True, use_fga=True, use_dwt=True, use_laplace=True, use_hema=True
+========================================
+
+完成实验: full_model
+
+========================================
+开始消融实验: no_fga
+描述: 移除FGA适配器
+配置: use_dino=True, use_fga=False, use_dwt=True, use_laplace=True, use_hema=True
+========================================
+
+完成实验: no_fga
+
+========================================
+开始消融实验: no_hema
+描述: 移除HEMA注意力模块
+配置: use_dino=True, use_fga=True, use_dwt=True, use_laplace=True, use_hema=False
+========================================
+
+完成实验: no_hema
+
+========================================
+开始消融实验: dwt_only
+描述: 只使用DWT高频特征
+配置: use_dino=True, use_fga=True, use_dwt=True, use_laplace=False, use_hema=True
+========================================
+
+完成实验: dwt_only
+
+========================================
+开始消融实验: laplace_only
+描述: 只使用Laplace锐化特征
+配置: use_dino=True, use_fga=True, use_dwt=False, use_laplace=True, use_hema=True
+========================================
+
+完成实验: laplace_only
+
+========================================
+开始消融实验: no_dino
+描述: 移除DINOv3分支-仅使用Fusion分支
+配置: use_dino=False, use_fga=False, use_dwt=True, use_laplace=True, use_hema=True
+========================================
+
+完成实验: no_dino
+
+========================================
+开始消融实验: dwt_only_no_hema
+描述: DWT特征+无HEMA
+配置: use_dino=True, use_fga=True, use_dwt=True, use_laplace=False, use_hema=False
+========================================
+
+完成实验: dwt_only_no_hema
+
+========================================
+开始消融实验: minimal
+描述: 最小配置-DWT+无FGA+无HEMA
+配置: use_dino=True, use_fga=False, use_dwt=True, use_laplace=False, use_hema=False
+========================================
+
+完成实验: minimal
+
+========================================
+所有消融实验完成！
+结果保存在: results/ablation_study
+========================================

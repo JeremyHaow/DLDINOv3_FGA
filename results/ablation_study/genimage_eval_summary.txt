@@ -1,0 +1,111 @@
+消融实验GenImage评估汇总 - Thu Oct 23 16:54:41 CST 2025
+========================================
+
+========================================
+评估实验: no_hema
+========================================
+配置: use_dino=True, use_fga=True, use_dwt=True, use_laplace=True, use_hema=False
+Checkpoint: results/ablation_study/no_hema/checkpoint-best.pth
+
+开始评估...
+评估完成: no_hema
+结果保存在: results/ablation_study/no_hema/eval_results
+
+  Mean Acc: 95.82%,
+  Mean AP: 99.55%
+
+========================================
+评估实验: laplace_only
+========================================
+配置: use_dino=True, use_fga=True, use_dwt=False, use_laplace=True, use_hema=True
+Checkpoint: results/ablation_study/laplace_only/checkpoint-best.pth
+
+开始评估...
+评估完成: laplace_only
+结果保存在: results/ablation_study/laplace_only/eval_results
+
+  Mean Acc: 96.19%,
+  Mean AP: 99.34%
+
+========================================
+评估实验: no_fga
+========================================
+配置: use_dino=True, use_fga=False, use_dwt=True, use_laplace=True, use_hema=True
+Checkpoint: results/ablation_study/no_fga/checkpoint-best.pth
+
+开始评估...
+评估完成: no_fga
+结果保存在: results/ablation_study/no_fga/eval_results
+
+  Mean Acc: 96.74%,
+  Mean AP: 99.60%
+
+========================================
+评估实验: dwt_only
+========================================
+配置: use_dino=True, use_fga=True, use_dwt=True, use_laplace=False, use_hema=True
+Checkpoint: results/ablation_study/dwt_only/checkpoint-best.pth
+
+开始评估...
+评估完成: dwt_only
+结果保存在: results/ablation_study/dwt_only/eval_results
+
+  Mean Acc: 96.88%,
+  Mean AP: 99.48%
+
+========================================
+评估实验: dwt_only_no_hema
+========================================
+配置: use_dino=True, use_fga=True, use_dwt=True, use_laplace=False, use_hema=False
+Checkpoint: results/ablation_study/dwt_only_no_hema/checkpoint-best.pth
+
+开始评估...
+评估完成: dwt_only_no_hema
+结果保存在: results/ablation_study/dwt_only_no_hema/eval_results
+
+  Mean Acc: 95.23%,
+  Mean AP: 99.15%
+
+========================================
+评估实验: no_dino
+========================================
+配置: use_dino=False, use_fga=False, use_dwt=True, use_laplace=True, use_hema=True
+Checkpoint: results/ablation_study/no_dino/checkpoint-best.pth
+
+开始评估...
+评估完成: no_dino
+结果保存在: results/ablation_study/no_dino/eval_results
+
+  Mean Acc: 95.22%,
+  Mean AP: 99.14%
+
+========================================
+评估实验: full_model
+========================================
+配置: use_dino=True, use_fga=True, use_dwt=True, use_laplace=True, use_hema=True
+Checkpoint: results/ablation_study/full_model/checkpoint-best.pth
+
+开始评估...
+评估完成: full_model
+结果保存在: results/ablation_study/full_model/eval_results
+
+  Mean Acc: 96.48%,
+  Mean AP: 99.49%
+
+========================================
+评估实验: minimal
+========================================
+配置: use_dino=True, use_fga=False, use_dwt=True, use_laplace=False, use_hema=False
+Checkpoint: results/ablation_study/minimal/checkpoint-best.pth
+
+开始评估...
+评估完成: minimal
+结果保存在: results/ablation_study/minimal/eval_results
+
+  Mean Acc: 97.15%,
+  Mean AP: 99.48%
+
+========================================
+所有评估完成！
+汇总结果保存在: results/ablation_study/genimage_eval_summary.txt
+========================================
