@@ -20,6 +20,8 @@ from optim_factory import create_optimizer, LayerDecayValueAssigner
 
 from models.DLDINOv3Net import DLDINOv3Net
 from models.DLDINOv3_FGA import DLDINOv3Net as DLDINOv3Net_FGA
+from models.DLDINOv3_FGA_Plus import DLDINOv3Net as DLDINOv3Net_FGA_Plus
+from models.DLDINOv3_FGA_Ablation import DLDINOv3Net_Ablation
 from models.dinov3.dinov3_linear import DINOv3Linear
 from data.datasets import TrainDataset
 from engine_finetune import train_one_epoch, evaluate
@@ -200,6 +202,13 @@ def get_args_parser():
     parser.add_argument('--project_name', type=str, default='SAFE_experiments', help='Swanlab project name')
     parser.add_argument('--run_name', type=str, default=None, help='Swanlab run name')
     
+    # Ablation study parameters
+    parser.add_argument('--use_dino', type=str2bool, default=True, help='Whether to use DINOv3 branch')
+    parser.add_argument('--use_dino_fga', type=str2bool, default=True, help='Whether to use FGA adapter in DINOv3')
+    parser.add_argument('--use_dwt', type=str2bool, default=True, help='Whether to use DWT feature extraction')
+    parser.add_argument('--use_laplace', type=str2bool, default=True, help='Whether to use Laplace feature extraction')
+    parser.add_argument('--use_hema', type=str2bool, default=True, help='Whether to use HEMA attention module')
+    
     return parser
 
 
@@ -286,6 +295,18 @@ def main(args):
         model = DLDINOv3Net_FGA(
             num_classes=args.nb_classes,
             dino_model_path=args.dinov3_pretrained_path
+        )
+    elif args.model == "DLDINOv3_FGA_Plus" :
+        model = DLDINOv3Net_FGA_Plus(num_classes=args.nb_classes,dino_model_path=args.dinov3_pretrained_path)
+    elif args.model == 'DLDINOv3_FGA_Ablation':
+        model = DLDINOv3Net_Ablation(
+            num_classes=args.nb_classes,
+            dino_model_path=args.dinov3_pretrained_path,
+            use_dino=args.use_dino,
+            use_dino_fga_adapter=args.use_dino_fga,
+            use_dwt=args.use_dwt,
+            use_laplace=args.use_laplace,
+            use_hema=args.use_hema
         )
     elif args.model == 'dinov3_linear':
         model = DINOv3Linear(pretrained_path=args.dinov3_pretrained_path, num_classes=args.nb_classes)
@@ -478,7 +499,14 @@ def main(args):
 
         test_dataset_name  = ROOT.split('/')[-2]
 
-        csv_name = os.path.join(args.output_dir, f'{os.path.basename(args.resume)}_{test_dataset_name}.csv')
+        # Add perturbation parameters to filename to avoid overwriting
+        perturbation_suffix = ""
+        if args.jpeg_factor is not None:
+            perturbation_suffix += f"_jpeg{args.jpeg_factor}"
+        if args.blur_sigma is not None:
+            perturbation_suffix += f"_blur{args.blur_sigma}"
+
+        csv_name = os.path.join(args.output_dir, f'{os.path.basename(args.resume)}{perturbation_suffix}_{test_dataset_name}.csv')
         with open(csv_name, 'w') as f:
             csv_writer = csv.writer(f, delimiter=',')
             csv_writer.writerows(rows)

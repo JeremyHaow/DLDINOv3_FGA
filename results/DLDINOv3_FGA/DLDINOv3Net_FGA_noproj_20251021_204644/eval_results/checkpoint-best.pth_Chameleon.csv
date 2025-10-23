@@ -1,0 +1,4 @@
+./results/DLDINOv3_FGA/DLDINOv3Net_FGA_noproj_20251021_204644/checkpoint-best.pth model testing on...
+testset,accuracy,avg precision
+Chameleon,55.26194499923184,47.20624032291746
+mean,55.26194499923184,47.20624032291746

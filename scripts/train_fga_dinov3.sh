@@ -1,6 +1,6 @@
 #!/bin/bash
 
-GPU_NUM=1
+GPU_NUM=4
 WORLD_SIZE=1
 RANK=0
 MASTER_ADDR=localhost
@@ -18,7 +18,7 @@ train_datasets=(
     "/eaas/default/groups/public_cluster/home/ganzhihua2010/hqs/data/dataset/train_ForenSynths/train"
 )
 eval_datasets=(
-    "/eaas/default/groups/public_cluster/home/ganzhihua2010/hqs/data/dataset/train_ForenSynths/val"
+    "/eaas/default/groups/public_cluster/home/ganzhihua2010/hqs/data/dataset/GenImage/test"
 )
 
 MODEL="DLDINOv3_FGA"
@@ -29,7 +29,7 @@ do
     do
 
         current_time=$(date +"%Y%m%d_%H%M%S")
-        RUN_NAME="DLDINOv3Net_FGA_1gpu_lr1e-3_wd0.01_we0_val4class_${current_time}"
+        RUN_NAME="DLDINOv3Net_FGA_noproj_${current_time}"
         OUTPUT_PATH="results/$MODEL/$RUN_NAME"
         mkdir -p $OUTPUT_PATH
 
@@ -46,10 +46,10 @@ do
             --warmup_epochs 0 \
             --epochs 10 \
             --seed 42 \
-            --num_workers 32 \
+            --num_workers 16 \
             --output_dir $OUTPUT_PATH \
             --use_swanlab \
-            --project_name "DLDINOv3Net_FGA" \
+            --project_name "DLDINOv3Net_FGA_Ablation" \
             --run_name "$RUN_NAME" \
         2>&1 | tee -a $OUTPUT_PATH/log_train.log
 

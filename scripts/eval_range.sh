@@ -14,7 +14,7 @@ DISTRIBUTED_ARGS="
 "
 
 MODEL="DLDINOv3_FGA"
-RESUME_PATH="./results/DLDINOv3_FGA/DLDINOv3Net_FGA_1gpu_lr1e-3_wd0.01_we0_val4class_20251014_192611"
+RESUME_PATH="./results/DLDINOv3_FGA/DLDINOv3Net_FGA_4gpu_lr1e-3_wd0.01_we0_val4class_noaug_20251019_124315"
 START_CHECKPOINT=${1:-11}
 END_CHECKPOINT=${2:-11}
 
@@ -43,11 +43,11 @@ for checkpoint_num in $(seq $START_CHECKPOINT $END_CHECKPOINT); do
             --eval_data_path "$eval_dataset" \
             --batch_size 256 \
             --num_workers 16 \
-            --output_dir "$RESUME_PATH/eval_results" \
+            --output_dir "$RESUME_PATH/eval_all_results" \
             --resume "$RESUME_PATH/$CHECKPOINT_FILE" \
             --use_swanlab \
             --project_name "DLDINOv3Net_FGA" \
-            --run_name "eval_${CHECKPOINT_NAME}_${DATASET_NAME}_1_GPU_val4class" \
+            --run_name "eval_${CHECKPOINT_NAME}_${DATASET_NAME}_val_4class_noaug" \
             --eval True
     done
 done

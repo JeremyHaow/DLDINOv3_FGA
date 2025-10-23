@@ -17,7 +17,7 @@ opt = SimpleOptions()
 
 class FGA(nn.Module):
     """
-    Forgery-Guided Attention (FGA) Module for Vision Transformers.
+    Forgery-Guided Adapter (FGA) Module for Vision Transformers.
     
     Compatible with WSGM interface for easy replacement.
     This module recalibrates features using channel-wise attention weights.

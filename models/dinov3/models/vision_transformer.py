@@ -38,7 +38,7 @@ dtype_dict = {
 
 class FGA(nn.Module):
     """
-    Forgery-Guided Attention (channel-wise recalibration) adapted for DINOv3 token features.
+    Forgery-Guided Adapter (channel-wise recalibration) adapted for DINOv3 token features.
     Compatible with both (B, N, D) and (B, D) tensors.
     """
     def __init__(self, input_dim: int, bottleneck_dim: int, dropout_prob: float = 0.0):
