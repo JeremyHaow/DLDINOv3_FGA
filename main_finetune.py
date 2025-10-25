@@ -209,6 +209,11 @@ def get_args_parser():
     parser.add_argument('--use_laplace', type=str2bool, default=True, help='Whether to use Laplace feature extraction')
     parser.add_argument('--use_hema', type=str2bool, default=True, help='Whether to use HEMA attention module')
     
+    # FGA parameters
+    parser.add_argument('--dino_fga_count', type=int, default=2, help='Number of FGA modules to create')
+    parser.add_argument('--dino_fga_reduction_factor', type=int, default=4, help='FGA bottleneck reduction factor')
+    parser.add_argument('--dino_fga_dropout_prob', type=float, default=0.1, help='FGA dropout probability')
+    
     return parser
 
 
@@ -304,6 +309,9 @@ def main(args):
             dino_model_path=args.dinov3_pretrained_path,
             use_dino=args.use_dino,
             use_dino_fga_adapter=args.use_dino_fga,
+            dino_fga_reduction_factor=args.dino_fga_reduction_factor,
+            dino_fga_dropout_prob=args.dino_fga_dropout_prob,
+            dino_fga_count=args.dino_fga_count,
             use_dwt=args.use_dwt,
             use_laplace=args.use_laplace,
             use_hema=args.use_hema
