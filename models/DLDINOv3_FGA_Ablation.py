@@ -4,7 +4,6 @@ import torch.nn.functional as F
 from torchvision import transforms
 from typing import Optional
 import torch.utils.model_zoo as model_zoo
-from models.dinov3.models.vision_transformer import FGA
 from models.dinov3.models.vision_transformer import vit_large
 
 # ResNet预训练权重URL
@@ -245,8 +244,8 @@ class DINOBranch(nn.Module):
                  # 内嵌FGA选项（在ViT blocks 内部）
                  use_fga_adapter: bool = True,
                  fga_reduction_factor: int = 4,
-                 fga_dropout_prob: float = 0.5,
-                 fga_count: int = 8,
+                 fga_dropout_prob: float = 0.1,  # 轻量级Adapter推荐值
+                 fga_count: int = 2,  # 修复: 8→2
                  img_size: int = 256,
                  patch_size: int = 16
                  ):
@@ -552,7 +551,8 @@ class DualBranchNet(nn.Module):
                  # FGA adapter options
                  use_dino_fga_adapter: bool = False,
                  dino_fga_reduction_factor: int = 4,
-                 dino_fga_dropout_prob: float = 0.0,
+                 dino_fga_dropout_prob: float = 0.1,
+                 dino_fga_count: int = 2,
                  # 消融实验选项
                  use_dwt: bool = True,
                  use_laplace: bool = True,
@@ -576,7 +576,8 @@ class DualBranchNet(nn.Module):
                 projection_dim=dino_projection_dim,
                 use_fga_adapter=use_dino_fga_adapter,
                 fga_reduction_factor=dino_fga_reduction_factor,
-                fga_dropout_prob=dino_fga_dropout_prob
+                fga_dropout_prob=dino_fga_dropout_prob,
+                fga_count=dino_fga_count
             )
         else:
             self.dino_branch = None
@@ -669,7 +670,8 @@ def create_DLDINOv3Net_Ablation(num_classes=2,
                                  # FGA adapter exposure
                                  use_dino_fga_adapter=False,
                                  dino_fga_reduction_factor=4,
-                                 dino_fga_dropout_prob=0.0,
+                                 dino_fga_dropout_prob=0.1,
+                                 dino_fga_count=2,
                                  # 消融实验参数
                                  use_dwt=True,
                                  use_laplace=True,
@@ -705,6 +707,7 @@ def create_DLDINOv3Net_Ablation(num_classes=2,
         use_dino_fga_adapter=use_dino_fga_adapter,
         dino_fga_reduction_factor=dino_fga_reduction_factor,
         dino_fga_dropout_prob=dino_fga_dropout_prob,
+        dino_fga_count=dino_fga_count,
         use_dwt=use_dwt,
         use_laplace=use_laplace,
         use_hema=use_hema
