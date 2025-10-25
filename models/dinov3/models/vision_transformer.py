@@ -40,24 +40,30 @@ class FGA(nn.Module):
     """
     Forgery-Guided Adapter (channel-wise recalibration) adapted for DINOv3 token features.
     Compatible with both (B, N, D) and (B, D) tensors.
+    
+    Key fix: Dropout is applied in the middle of MLP, not on the output.
+    This preserves the learned channel weights from being randomly zeroed.
     """
     def __init__(self, input_dim: int, bottleneck_dim: int, dropout_prob: float = 0.0):
         super().__init__()
         self.input_dim = input_dim
         self.bottleneck_dim = bottleneck_dim
+        
+        # SE-style excitation with dropout in the middle
         self.excitation = nn.Sequential(
             nn.Linear(input_dim, bottleneck_dim),
             nn.ReLU(inplace=True),
+            nn.Dropout(dropout_prob),  # Dropout INSIDE the MLP, not at output
             nn.Linear(bottleneck_dim, input_dim),
             nn.Sigmoid(),
         )
-        self.dropout = nn.Dropout(dropout_prob)
         self._initialize_weights()
 
     def _initialize_weights(self) -> None:
-        for m in self.modules():
+        for m in self.excitation.modules():
             if isinstance(m, nn.Linear):
-                nn.init.normal_(m.weight, mean=0.0, std=0.01)
+                # Kaiming initialization for ReLU activations
+                nn.init.kaiming_normal_(m.weight, mode='fan_out', nonlinearity='relu')
                 if m.bias is not None:
                     nn.init.constant_(m.bias, 0)
 
@@ -71,7 +77,9 @@ class FGA(nn.Module):
             recalibrated_x = x * channel_weights
         else:
             raise ValueError(f"Unsupported input shape for FGA: {x.shape}")
-        return self.dropout(recalibrated_x)
+        
+        # Directly return, no dropout on output (dropout is inside excitation)
+        return recalibrated_x
 
 
 def init_weights_vit(module: nn.Module, name: str = ""):
