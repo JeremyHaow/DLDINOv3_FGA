@@ -1,0 +1,24 @@
+==========================================
+开始评估: laplace_only_resnet
+Checkpoint: results/ablation_study/laplace_only_resnet/checkpoint-best.pth
+==========================================
+
+==========================================
+评估数据集: GenImage
+==========================================
+python: can't open file '/home/ganzhihua2010/DL_DINOv3Net/eval.py': [Errno 2] No such file or directory
+
+==========================================
+评估数据集: AIGCDetectionBenchMark
+==========================================
+python: can't open file '/home/ganzhihua2010/DL_DINOv3Net/eval.py': [Errno 2] No such file or directory
+
+==========================================
+所有评估完成！
+结果保存在: results/ablation_study/laplace_only_resnet/eval_results
+==========================================
+
+📊 结果摘要:
+----------------------------------------
+
+----------------------------------------
