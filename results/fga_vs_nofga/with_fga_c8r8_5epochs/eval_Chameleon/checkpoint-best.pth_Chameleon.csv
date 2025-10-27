@@ -1,0 +1,4 @@
+results/fga_vs_nofga/with_fga_c8r8_5epochs/checkpoint-best.pth model testing on...
+testset,accuracy,avg precision
+Chameleon,59.04516822860655,50.164089993622696
+mean,59.04516822860655,50.164089993622696
