@@ -38,48 +38,52 @@ dtype_dict = {
 
 class FGA(nn.Module):
     """
-    Forgery-Guided Adapter (channel-wise recalibration) adapted for DINOv3 token features.
-    Compatible with both (B, N, D) and (B, D) tensors.
-    
-    Key fix: Dropout is applied in the middle of MLP, not on the output.
-    This preserves the learned channel weights from being randomly zeroed.
+    FGA == WSGM 等价实现（同结构/同初始化/同前向）
+    - 结构：D -> B -> B -> D
+    - 激活：ReLU
+    - Dropout：两处（隐藏层后）
+    - 初始化：normal_(0, 0.01)，bias=0
+    - 兼容 (B, N, D) 与 (B, D)（nn.Linear 作用于最后一维）
+    - 注意：与 WSGM 一样，这里只返回变换后的增量，不在内部做残差相加
     """
-    def __init__(self, input_dim: int, bottleneck_dim: int, dropout_prob: float = 0.0):
+    def __init__(self, input_dim: int, bottleneck_dim: int, dropout_prob: float = 0.5):
         super().__init__()
         self.input_dim = input_dim
         self.bottleneck_dim = bottleneck_dim
         
-        # SE-style excitation with dropout in the middle
-        self.excitation = nn.Sequential(
-            nn.Linear(input_dim, bottleneck_dim),
-            nn.ReLU(inplace=True),
-            nn.Dropout(dropout_prob),  # Dropout INSIDE the MLP, not at output
-            nn.Linear(bottleneck_dim, input_dim),
-            nn.Sigmoid(),
-        )
+        self.down = nn.Linear(input_dim, bottleneck_dim)
+        self.relu1 = nn.ReLU()
+        self.dropout1 = nn.Dropout(dropout_prob)
+
+        self.middle = nn.Linear(bottleneck_dim, bottleneck_dim)
+        self.relu2 = nn.ReLU()
+        self.dropout2 = nn.Dropout(dropout_prob)
+
+        self.up = nn.Linear(bottleneck_dim, input_dim)
+
         self._initialize_weights()
 
     def _initialize_weights(self) -> None:
-        for m in self.excitation.modules():
-            if isinstance(m, nn.Linear):
-                # Kaiming initialization for ReLU activations
-                nn.init.kaiming_normal_(m.weight, mode='fan_out', nonlinearity='relu')
-                if m.bias is not None:
-                    nn.init.constant_(m.bias, 0)
+        # 小初始化，训练初期影响较小，更稳定
+        nn.init.normal_(self.down.weight, mean=0.0, std=0.01)
+        nn.init.constant_(self.down.bias, 0)
+        nn.init.normal_(self.middle.weight, mean=0.0, std=0.01)
+        nn.init.constant_(self.middle.bias, 0)
+        nn.init.normal_(self.up.weight, mean=0.0, std=0.01)
+        nn.init.constant_(self.up.bias, 0)
 
     def forward(self, x: Tensor) -> Tensor:
-        if x.dim() == 3:  # (B, N, D)
-            y = x.mean(dim=1)  # (B, D)
-            channel_weights = self.excitation(y).unsqueeze(1)  # (B, 1, D)
-            recalibrated_x = x * channel_weights
-        elif x.dim() == 2:  # (B, D)
-            channel_weights = self.excitation(x)
-            recalibrated_x = x * channel_weights
-        else:
-            raise ValueError(f"Unsupported input shape for FGA: {x.shape}")
-        
-        # Directly return, no dropout on output (dropout is inside excitation)
-        return recalibrated_x
+        # x: (B, N, D) 或 (B, D)
+        # nn.Linear 自动作用于最后一维，无需特殊处理
+        h = self.down(x)
+        h = self.relu1(h)
+        h = self.dropout1(h)
+        h = self.middle(h)
+        h = self.relu2(h)
+        h = self.dropout2(h)
+        h = self.up(h)
+        # 返回增量，在 block.py 中做残差连接：x_attn = x_attn + fga(x_attn)
+        return h
 
 
 def init_weights_vit(module: nn.Module, name: str = ""):
