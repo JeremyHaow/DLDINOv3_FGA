@@ -217,23 +217,16 @@ def get_args_parser():
     return parser
 
 
-def seed_everything(seed, deterministic=False):
-    """Set random seed.
-
-    Args:
-        seed (int): Seed to be used.
-        deterministic (bool): Whether to set the deterministic option for
-            CUDNN backend, i.e., set `torch.backends.cudnn.deterministic`
-            to True and `torch.backends.cudnn.benchmark` to False.
-            Default: False.
-    """
+def seed_everything(seed):
+    """固定所有随机种子"""
     random.seed(seed)
+    os.environ['PYTHONHASHSEED'] = str(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+    torch.cuda.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
-    if deterministic:
-        torch.backends.cudnn.deterministic = True
-        torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
 
 
 def main(args):
@@ -244,7 +237,7 @@ def main(args):
     # Fix the Seed for Reproducibility
     if args.seed is not None:
         seed = args.seed + utils.get_rank()
-        seed_everything(seed, True)
+        seed_everything(seed)
     device = torch.device(args.device)
     num_tasks = utils.get_world_size()
     global_rank = utils.get_rank()
@@ -464,7 +457,7 @@ def main(args):
                 batch_size=1 if args.transform_mode == 'source' else args.batch_size,
                 num_workers=args.num_workers,
                 pin_memory=args.pin_mem,
-                drop_last=False
+                drop_last=False,
             )
 
             test_stats, acc, ap = evaluate(data_loader_val, model, device, val)
